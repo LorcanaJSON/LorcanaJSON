@@ -189,10 +189,10 @@ def createOutputFiles(onlyParseIds: Optional[List[int]] = None, shouldShowImages
 				# Count the card in the correct category
 				if "promoGrouping" in parsedCard:
 					countField = "promo"
-				elif parsedCard["number"] <= int(inputCard["_parsedIdentifier"].grouping, 10):
-					countField = "base"
-				else:
+				elif "baseId" in parsedCard:
 					countField = "nonBase"
+				else:
+					countField = "base"
 				cardCountsPerSet[parsedCard["setCode"]][countField] += 1
 				cardCountsPerSet[parsedCard["setCode"]]["total"] += 1
 		except Exception as e:
