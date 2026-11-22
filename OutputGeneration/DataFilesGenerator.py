@@ -11,6 +11,7 @@ from OCR.ParseSettings import ParseSettingsPicker
 from OutputGeneration import SingleCardDataGenerator, FormatCoconutCardDataGenerator
 from OutputGeneration.AllowedInFormatsHandler import AllowedInFormatsHandler
 from OutputGeneration.ArtistsHandler import ArtistsHandler
+from OutputGeneration.CardCounter import CardCounter
 from OutputGeneration.RelatedCardsCollator import RelatedCardCollator
 from OutputGeneration.PromoSourceHandler import PromoSourceHandler
 from OutputGeneration.StoryParser import StoryParser
@@ -63,6 +64,7 @@ def createOutputFiles(onlyParseIds: Optional[List[int]] = None, shouldShowImages
 	fullCardList: List[OutputCard] = []
 	cardIdsStored: List[int] = []
 	outputFolder = os.path.join("output", GlobalConfig.language.code)
+	cardCounter: CardCounter = CardCounter()
 	if onlyParseIds:
 		# Load the previous generated file to get the card data for cards that didn't change, instead of generating all cards
 		outputFilePath = os.path.join(outputFolder, "allCards.json")
@@ -77,6 +79,7 @@ def createOutputFiles(onlyParseIds: Optional[List[int]] = None, shouldShowImages
 						if card["id"] not in onlyParseIds:
 							fullCardList.append(card)
 							cardIdsStored.append(card["id"])
+							cardCounter.addCard(card)
 							# Remove the card from the corrections list, so we can still check if the corrections got applied properly
 							cardIdAsString = str(card["id"])
 							cardDataCorrections.pop(cardIdAsString, None)
@@ -176,7 +179,6 @@ def createOutputFiles(onlyParseIds: Optional[List[int]] = None, shouldShowImages
 	cardToStoryParser = StoryParser(onlyParseIds)
 	promoSourceHandler = PromoSourceHandler(inputData)
 	relatedCardCollator = RelatedCardCollator(inputData)
-	cardCountsPerSet: Dict[str, Dict[str, int]] = {}
 	for inputCard in inputCards:
 		cardId = inputCard["culture_invariant_id"]
 		try:
@@ -184,17 +186,7 @@ def createOutputFiles(onlyParseIds: Optional[List[int]] = None, shouldShowImages
 									cardToStoryParser, historicData.get(inputCard["_idAsString"], None), allowedCardsHandler, promoSourceHandler, artistsHandler)
 			if parsedCard:
 				fullCardList.append(parsedCard)
-				if parsedCard["setCode"] not in cardCountsPerSet:
-					cardCountsPerSet[parsedCard["setCode"]] = {"base": 0, "nonBase": 0, "promo": 0, "total": 0}
-				# Count the card in the correct category
-				if "promoGrouping" in parsedCard:
-					countField = "promo"
-				elif "baseId" in parsedCard:
-					countField = "nonBase"
-				else:
-					countField = "base"
-				cardCountsPerSet[parsedCard["setCode"]][countField] += 1
-				cardCountsPerSet[parsedCard["setCode"]]["total"] += 1
+				cardCounter.addCard(parsedCard)
 		except Exception as e:
 			_logger.error(f"{type(e).__name__} exception while parsing card {CardUtil.createCardIdentifier(inputCard)}: {e}")
 			raise e
@@ -216,7 +208,7 @@ def createOutputFiles(onlyParseIds: Optional[List[int]] = None, shouldShowImages
 		for setCode in list(setsData.keys()):
 			if setsData[setCode]["names"].get(GlobalConfig.language.code, None):
 				setsData[setCode]["name"] = setsData[setCode].pop("names")[GlobalConfig.language.code]
-				setsData[setCode]["cardCounts"] = cardCountsPerSet.get(setCode, {"base": 0, "nonBase": 0, "promo": 0})
+				setsData[setCode]["cardCounts"] = cardCounter.getCountsForSet(setCode)
 			else:
 				_logger.info(f"Name for set {setCode} is empty or doesn't exist for language code '{GlobalConfig.language.code}', not adding the set to the output files")
 				del setsData[setCode]
