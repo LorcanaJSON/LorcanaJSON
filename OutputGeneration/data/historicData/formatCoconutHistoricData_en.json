@@ -87,6 +87,28 @@
       "usedUntil": "2026-08-14"
     }
   ],
+  "13": [
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of John Silver - Greedy Treasure Seeker in your deck.",
+          "fullText": "(You can have up to 4 copies of John Silver -\nGreedy Treasure Seeker in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Each of your locations gains Resist +1 for each character there.",
+          "fullText": "Each of your locations gains Resist +1 for each\ncharacter there.",
+          "type": "static"
+        }
+      ],
+      "fullText": "(You can have up to 4 copies of John Silver -\nGreedy Treasure Seeker in your deck.)\nEach of your locations gains Resist +1 for each\ncharacter there.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of John Silver -\nGreedy Treasure Seeker in your deck.)",
+        "Each of your locations gains Resist +1 for each\ncharacter there."
+      ],
+      "usedUntil": "2026-11-28"
+    }
+  ],
   "14": [
     {
       "abilities": [
@@ -109,6 +131,28 @@
       "usedUntil": "2026-08-06"
     }
   ],
+  "17": [
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Pocahontas - Peacekeeper in your deck.",
+          "fullText": "(You can have up to 4 copies of Pocahontas -\nPeacekeeper in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may choose a character. Until the start of your next turn, they get +1 \u25ca and can't challenge and must quest if able.",
+          "fullText": "Once during your turn, you may choose a\ncharacter. Until the start of your next turn,\nthey get +1 \u25ca and can't challenge and must\nquest if able.",
+          "type": "activated"
+        }
+      ],
+      "fullText": "(You can have up to 4 copies of Pocahontas -\nPeacekeeper in your deck.)\nOnce during your turn, you may choose a\ncharacter. Until the start of your next turn,\nthey get +1 \u25ca and can't challenge and must\nquest if able.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Pocahontas -\nPeacekeeper in your deck.)",
+        "Once during your turn, you may choose a\ncharacter. Until the start of your next turn,\nthey get +1 \u25ca and can't challenge and must\nquest if able."
+      ],
+      "usedUntil": "2026-11-28"
+    }
+  ],
   "22": [
     {
       "abilities": [
@@ -129,6 +173,51 @@
         "During your turn, whenever you remove 1 or more\ndamage from one of your characters, you may\nready them. They can't quest or challenge for the\nrest of this turn."
       ],
       "usedUntil": "2026-09-25"
+    }
+  ],
+  "23": [
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Aladdin & Genie - Mischievous Pals in your deck.",
+          "fullText": "(You can have up to 4 copies of Aladdin & Genie -\nMischievous Pals in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever you draw a card during your turn, if it's the third card you drew this turn, gain 2 lore.",
+          "fullText": "Whenever you draw a card during your turn, if it's\nthe third card you drew this turn, gain 2 lore.",
+          "type": "triggered"
+        }
+      ],
+     	"fullName": "Aladdin & Genie - Mischievous Pals",
+     	"fullText": "(You can have up to 4 copies of Aladdin & Genie -\nMischievous Pals in your deck.)\nWhenever you draw a card during your turn, if it's\nthe third card you drew this turn, gain 2 lore.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Aladdin & Genie -\nMischievous Pals in your deck.)",
+        "Whenever you draw a card during your turn, if it's\nthe third card you drew this turn, gain 2 lore."
+      ],
+      "usedUntil": "2026-11-28"
+    }
+  ],
+  "29": [
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Judy Hopps - Uncovering Clues in your deck.",
+          "fullText": "(You can have up to 4 copies of Judy Hopps -\nUncovering Clues in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever one of your Detective characters quests, you may pay 2 \u2b21 to put the top card of your deck into your inkwell facedown and exerted.",
+          "fullText": "Whenever one of your Detective characters\nquests, you may pay 2 \u2b21 to put the top card\nof your deck into your inkwell facedown\nand exerted.",
+          "type": "triggered"
+        }
+      ],
+      "fullText": "(You can have up to 4 copies of Judy Hopps -\nUncovering Clues in your deck.)\nWhenever one of your Detective characters\nquests, you may pay 2 \u2b21 to put the top card\nof your deck into your inkwell facedown\nand exerted.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Judy Hopps -\nUncovering Clues in your deck.)",
+        "Whenever one of your Detective characters\nquests, you may pay 2 \u2b21 to put the top card\nof your deck into your inkwell facedown\nand exerted."
+      ],
+      "usedUntil": "2026-11-28"
     }
   ]
 }
